@@ -28,7 +28,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
   if (!detail) notFound();
 
   return (
-    <PageLayout nextRoute="/skills">
+    <PageLayout nextRoute="/">
       <ProjectDetailContent detail={detail} />
     </PageLayout>
   );

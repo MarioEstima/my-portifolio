@@ -18,7 +18,7 @@ export function ProjectDetailContent({ detail }: { detail: ProjectDetail }) {
   return (
     <main className="mx-auto w-full max-w-7xl px-5 md:px-6 py-24 md:py-28">
       <Link
-        href="/projects"
+        href="/#projects"
         className={`inline-flex items-center gap-2 text-xs md:text-sm font-medium underline underline-offset-4 transition-opacity hover:opacity-100 ${fgSoft}`}
       >
         <ArrowLeft className="w-4 h-4" />
@@ -45,7 +45,7 @@ export function ProjectDetailContent({ detail }: { detail: ProjectDetail }) {
 
         <div className="mt-6 md:mt-8 flex flex-wrap gap-3">
           <Link
-            href="/contact"
+            href="/#contact"
             className={`inline-flex items-center gap-2 rounded-full px-5 md:px-6 py-2.5 md:py-3 text-xs md:text-sm font-medium transition-transform hover:scale-105 ${
               isDark ? "bg-white text-black" : "bg-black text-white"
             }`}
@@ -176,7 +176,7 @@ export function ProjectDetailContent({ detail }: { detail: ProjectDetail }) {
           </a>
         </p>
         <Link
-          href="/projects"
+          href="/#projects"
           className="inline-flex items-center gap-2 text-xs md:text-sm font-medium underline underline-offset-4 text-current"
         >
           <ArrowLeft className="w-4 h-4" />

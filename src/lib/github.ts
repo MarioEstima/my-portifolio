@@ -3,15 +3,6 @@ import type { GitHubRepo } from "./github-types";
 const API = "https://api.github.com";
 const USERNAME = "MarioEstima";
 
-/** Curated repos (excludes forks, config/profile repos and the portfolio itself). */
-const PINNED = new Set([
-  "glass-toast",
-  "rnmaps",
-  "test-frontend",
-  "test-backend",
-  "way2",
-]);
-
 export interface FeaturedRepo {
   name: string;
   html_url: string;
@@ -36,17 +27,27 @@ function mapRepo(repo: GitHubRepo): FeaturedRepo {
   };
 }
 
+/** All public repositories of the user, straight from the GitHub API. */
 export async function getFeaturedRepos(): Promise<FeaturedRepo[]> {
   try {
-    const res = await fetch(`${API}/users/${USERNAME}/repos?sort=updated&per_page=100`, {
-      headers: { Accept: "application/vnd.github+json" },
-      next: { revalidate: 3600 }, // ISR: revalidate hourly
-    });
-    if (!res.ok) throw new Error(`GitHub API ${res.status}`);
-    const repos = (await res.json()) as GitHubRepo[];
+    const repos: GitHubRepo[] = [];
+
+    // Paginate so every public repo is included (max 100 per page).
+    for (let page = 1; ; page++) {
+      const res = await fetch(
+        `${API}/users/${USERNAME}/repos?sort=updated&per_page=100&page=${page}`,
+        {
+          headers: { Accept: "application/vnd.github+json" },
+          next: { revalidate: 3600 }, // ISR: revalidate hourly
+        },
+      );
+      if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+      const batch = (await res.json()) as GitHubRepo[];
+      repos.push(...batch);
+      if (batch.length < 100) break;
+    }
 
     return repos
-      .filter((r) => !r.fork && !r.archived && PINNED.has(r.name))
       .sort((a, b) => b.updated_at.localeCompare(a.updated_at))
       .map(mapRepo);
   } catch {

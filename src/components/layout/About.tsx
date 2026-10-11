@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/src/components/language/LanguageProvider";
 import { useTheme } from "@/src/components/theme/ThemeProvider";
@@ -26,8 +25,8 @@ export default function About() {
             {t("about.text")}
           </p>
 
-          <Link
-            href="/contact"
+          <a
+            href="#contact"
             className={`inline-flex items-center gap-2 text-base font-medium hover:opacity-80 transition-opacity group ${fg}`}
           >
             <span>{t("about.more")}</span>
@@ -36,7 +35,7 @@ export default function About() {
             }`}>
               <ArrowUpRight className={`w-4 h-4 ${fg}`} />
             </span>
-          </Link>
+          </a>
         </div>
       </div>
     </section>

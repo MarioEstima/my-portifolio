@@ -2,7 +2,6 @@
 
 import { cn } from "@/src/lib/utils";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useTheme } from "@/src/components/theme/ThemeProvider";
@@ -13,17 +12,21 @@ interface HeaderProps {
   variant?: "dark" | "light";
 }
 
+/** Sections of the single-page portfolio, in order. */
+const SECTIONS = [
+  { id: "home", key: "nav.home" },
+  { id: "about", key: "nav.about" },
+  { id: "projects", key: "nav.projects" },
+  { id: "skills", key: "nav.skills" },
+  { id: "contact", key: "nav.contact" },
+];
+
 export default function Header({ variant = "dark" }: HeaderProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
   const { theme, toggleTheme } = useTheme();
   const { lang, toggleLang } = useLanguage();
-  const pathname = usePathname();
-
-  // Close drawer on navigation
-  useEffect(() => {
-    setIsOpen(false);
-  }, [pathname]);
 
   // Lock body scroll while drawer is open
   useEffect(() => {
@@ -34,23 +37,33 @@ export default function Header({ variant = "dark" }: HeaderProps) {
   }, [isOpen]);
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+
+      // Highlight the section currently in view
+      const threshold = 140;
+      let current = SECTIONS[0].id;
+      for (const { id } of SECTIONS) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= threshold) current = id;
+      }
+      setActiveSection(current);
+    };
     handleScroll();
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const links = [
-    { href: "/", key: "nav.home" },
-    { href: "/projects", key: "nav.projects" },
-    { href: "/skills", key: "nav.skills" },
-    { href: "/blog", key: "nav.blog" },
-    { href: "/contact", key: "nav.contact" },
-  ];
+  const handleSectionClick = (id: string) => {
+    setIsOpen(false);
+    // Instant feedback while the smooth scroll runs
+    setActiveSection(id);
+  };
 
   // Follows the GLOBAL theme: dark theme → white text; light theme → black text
   const isDark = theme === "dark";
   const fg = isDark ? "text-white" : "text-black";
+  const fgNav = isScrolled ? fg : isDark ? "text-white" : "text-black";
 
   return (
     <>
@@ -74,11 +87,29 @@ export default function Header({ variant = "dark" }: HeaderProps) {
             </Link>
           </div>
 
-          <div className="hidden md:block max-w-xs text-right">
+          {/* Section links (desktop) */}
+          <nav className="hidden md:flex items-center gap-5 lg:gap-7">
+            {SECTIONS.map((section) => (
+              <a
+                key={section.id}
+                href={`#${section.id}`}
+                onClick={() => handleSectionClick(section.id)}
+                className={cn(
+                  "text-xs lg:text-sm font-light transition-opacity hover:opacity-60",
+                  fgNav,
+                  activeSection === section.id && "underline underline-offset-8 decoration-1",
+                )}
+              >
+                <T k={section.key} />
+              </a>
+            ))}
+          </nav>
+
+          <div className="hidden lg:block max-w-xs text-right">
             <p
               className={cn(
                 "font-thin text-xs leading-relaxed",
-                isScrolled ? fg : isDark ? "text-white" : "text-black",
+                fgNav,
               )}
             >
               Passionate Creative Designer and Developer, dedicated to crafting
@@ -115,12 +146,12 @@ export default function Header({ variant = "dark" }: HeaderProps) {
               {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
 
-            {/* Hamburger (all breakpoints) */}
+            {/* Hamburger (mobile) */}
             <button
               onClick={() => setIsOpen(!isOpen)}
               aria-label="Toggle Menu"
               aria-expanded={isOpen}
-              className="flex flex-col gap-1.5 p-2 items-end justify-center cursor-pointer"
+              className="md:hidden flex flex-col gap-1.5 p-2 items-end justify-center cursor-pointer"
             >
               {isOpen ? (
                 <X className="w-6 h-6 text-white" />
@@ -164,22 +195,23 @@ export default function Header({ variant = "dark" }: HeaderProps) {
               </button>
 
               <nav className="flex flex-col gap-6">
-                {links.map((link, i) => (
+                {SECTIONS.map((section, i) => (
                   <motion.div
-                    key={link.href}
+                    key={section.id}
                     initial={{ opacity: 0, x: 30 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.08 + i * 0.06, duration: 0.35 }}
                   >
-                    <Link
-                      href={link.href}
+                    <a
+                      href={`#${section.id}`}
+                      onClick={() => handleSectionClick(section.id)}
                       className={cn(
                         "text-2xl font-medium tracking-tight hover:opacity-60 transition-opacity",
-                        pathname === link.href && "underline underline-offset-8",
+                        activeSection === section.id && "underline underline-offset-8",
                       )}
                     >
-                      <T k={link.key} />
-                    </Link>
+                      <T k={section.key} />
+                    </a>
                   </motion.div>
                 ))}
               </nav>

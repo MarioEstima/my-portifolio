@@ -14,7 +14,7 @@ interface PageLayoutProps {
 
 export default function PageLayout({
   children,
-  nextRoute = "/skills",
+  nextRoute = "/",
 }: PageLayoutProps) {
   const { theme } = useTheme();
 

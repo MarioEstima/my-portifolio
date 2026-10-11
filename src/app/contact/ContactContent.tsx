@@ -18,10 +18,10 @@ export function ContactContent() {
     : "bg-black/5 group-hover:bg-black/10";
 
   return (
-    <main className="mx-auto max-w-6xl px-5 md:px-6 py-24 md:py-28">
-      <h1 className={`text-4xl sm:text-5xl md:text-7xl font-medium tracking-tight ${fg}`}>
+    <section id="contact" className="mx-auto max-w-6xl px-5 md:px-6 py-24 md:py-28">
+      <h2 className={`text-4xl sm:text-5xl md:text-7xl font-medium tracking-tight ${fg}`}>
         {t("contact.title")}
-      </h1>
+      </h2>
       <p className={`mt-4 md:mt-6 max-w-xl text-sm md:text-base ${fgSoft}`}>
         {t("contact.subtitle")}
       </p>
@@ -86,6 +86,6 @@ export function ContactContent() {
         {/* Form */}
         <ContactForm />
       </div>
-    </main>
+    </section>
   );
 }

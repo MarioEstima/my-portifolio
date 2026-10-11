@@ -15,6 +15,7 @@ const langStorageKey = "portfolio-lang";
 const dictionaries: Record<Lang, Record<string, string>> = {
   en: {
     "nav.home": "Home",
+    "nav.about": "About",
     "nav.projects": "Projects",
     "nav.skills": "Skills",
     "nav.blog": "Blog",
@@ -41,7 +42,7 @@ const dictionaries: Record<Lang, Record<string, string>> = {
     "touch.email": "Email:",
     "touch.phone": "Phone",
 
-    "footer.tagline": "your friendly chaos creator",
+    "footer.tagline": "Software developer",
 
     "skills.heading1": "Skills that fuel my",
     "skills.heading2": "passion",
@@ -82,6 +83,7 @@ const dictionaries: Record<Lang, Record<string, string>> = {
   },
   pt: {
     "nav.home": "In\u00edcio",
+    "nav.about": "Sobre",
     "nav.projects": "Projetos",
     "nav.skills": "Skills",
     "nav.blog": "Blog",
@@ -108,7 +110,7 @@ const dictionaries: Record<Lang, Record<string, string>> = {
     "touch.email": "Email:",
     "touch.phone": "Telefone",
 
-    "footer.tagline": "o vosso criador de caos amig\u00e1vel",
+    "footer.tagline": "Desenvolvedor de Software",
 
     "skills.heading1": "Skills que alimentam a minha",
     "skills.heading2": "paix\u00e3o",

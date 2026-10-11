@@ -1,14 +1,12 @@
 "use client";
 
-import { MenuBar } from "@/src/components/menuBar";
-import SkillsCards from "./components/SkillsCard";
-import SkillMeters from "./components/SkillMeters";
-import GetInTouch from "@/src/components/layout/GetInTouch";
+import SkillsCards from "@/src/app/skills/components/SkillsCard";
+import SkillMeters from "@/src/app/skills/components/SkillMeters";
 import { skillsData } from "@/src/data/skills";
 import { useLanguage } from "@/src/components/language/LanguageProvider";
 import { useTheme } from "@/src/components/theme/ThemeProvider";
 
-export function SkillsPageContent() {
+export default function SkillsSection() {
   const { t } = useLanguage();
   const { theme } = useTheme();
   const isDark = theme === "dark";
@@ -20,27 +18,23 @@ export function SkillsPageContent() {
   const services = skillsData[5];
 
   return (
-    <main className={isDark ? "w-full bg-black" : "w-full bg-white"}>
-      <section className="w-full pt-24 pb-14 md:py-20 flex justify-center px-4">
+    <section id="skills" className={isDark ? "w-full bg-black" : "w-full bg-white"}>
+      <div className="w-full pt-24 pb-14 md:py-20 flex justify-center px-4">
         <div className="w-full max-w-[1212px] text-center">
-          <h1 className={`${isDark ? "text-white" : "text-black"} text-[11vw] sm:text-[7.5vw] md:text-[225px] font-normal whitespace-nowrap`}>
+          <h2 className={`${isDark ? "text-white" : "text-black"} text-[11vw] sm:text-[7.5vw] md:text-[225px] font-normal whitespace-nowrap`}>
             {t("skills.heading1")} <br />
             {t("skills.heading2")}
-          </h1>
-
-          <div className="mt-10 md:mt-20 relative z-30 overflow-x-auto pb-2">
-            <MenuBar />
-          </div>
+          </h2>
         </div>
-      </section>
+      </div>
 
-      <section className={`w-full px-5 md:px-12 lg:px-20 py-14 md:py-24 ${isDark ? "bg-black text-white" : "bg-white text-black"}`}>
+      <div className={`w-full px-5 md:px-12 lg:px-20 py-14 md:py-24 ${isDark ? "bg-black text-white" : "bg-white text-black"}`}>
         <div className="max-w-[1400px] mx-auto">
           {/* Skill level meters */}
           <div className="mb-12 md:mb-16 max-w-2xl mx-auto">
-            <h2 className={`text-sm font-medium uppercase tracking-widest mb-8 text-center ${isDark ? "text-white/50" : "text-black/50"}`}>
+            <h3 className={`text-sm font-medium uppercase tracking-widest mb-8 text-center ${isDark ? "text-white/50" : "text-black/50"}`}>
               {t("skills.metersTitle")}
-            </h2>
+            </h3>
             <SkillMeters />
           </div>
           <div
@@ -68,9 +62,7 @@ export function SkillsPageContent() {
             </div>
           </div>
         </div>
-      </section>
-
-      <GetInTouch variant="dark" />
-    </main>
+      </div>
+    </section>
   );
 }

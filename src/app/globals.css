@@ -15,6 +15,15 @@ html:not(.light) {
   --foreground: #ffffff;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+/* Keep anchored sections clear of the fixed header */
+section[id] {
+  scroll-margin-top: 6rem;
+}
+
 html,
 body {
   overflow-x: hidden;

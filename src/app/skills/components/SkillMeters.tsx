@@ -10,6 +10,8 @@ const meters = [
   { label: "Node.js / NestJS", value: 75, color: "#339933" },
   { label: "CSS / Tailwind", value: 88, color: "#06B6D4" },
   { label: "Databases (SQL/NoSQL)", value: 70, color: "#4169E1" },
+  { label: "Flutter", value: 30, color: "#02569B" },
+  { label: "Kotlin", value: 10, color: "#7F52FF" },
 ];
 
 export default function SkillMeters() {

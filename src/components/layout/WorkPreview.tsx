@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { showcaseProjects } from "@/src/data/projects";
@@ -16,7 +15,7 @@ export default function WorkPreview() {
   const fgSoft = isDark ? "text-neutral-400" : "text-[#616161]";
 
   return (
-    <section className="w-full py-16 md:py-24 px-6 md:px-16 lg:px-24">
+    <section id="projects" className="w-full py-16 md:py-24 px-6 md:px-16 lg:px-24">
       <div className="max-w-[1400px] mx-auto flex flex-col gap-10 md:gap-16">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
           <motion.h2
@@ -73,20 +72,6 @@ export default function WorkPreview() {
               </div>
             </motion.a>
           ))}
-        </div>
-
-        <div className="flex justify-center mt-4 md:mt-8">
-          <Link
-            href="/projects"
-            className={`px-6 py-2.5 rounded-full border text-sm font-medium transition-colors flex items-center gap-2 ${
-              isDark
-                ? "border-neutral-400 text-white hover:bg-white hover:text-black"
-                : "border-neutral-700 text-black hover:bg-black hover:text-white"
-            }`}
-          >
-            <span className="w-2 h-2 rounded-full bg-current" />
-            {t("work.explore")}
-          </Link>
         </div>
       </div>
     </section>

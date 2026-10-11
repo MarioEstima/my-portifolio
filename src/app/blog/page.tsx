@@ -12,7 +12,7 @@ export default async function BlogPage() {
   const posts = await getAllPosts();
 
   return (
-    <PageLayout nextRoute="/contact">
+    <PageLayout nextRoute="/">
       <BlogList posts={posts} />
     </PageLayout>
   );
