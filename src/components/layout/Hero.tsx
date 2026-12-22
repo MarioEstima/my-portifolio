@@ -28,6 +28,15 @@ export default function Hero() {
         isDark ? "bg-[#7E7E7E] text-[#FFFFFF]" : "bg-[#B5B5B5] text-[#111111]"
       }`}
     >
+      <Image
+        src="/images/background.jpg"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover object-center z-0"
+      />
+
       <div className="absolute inset-0 flex items-end justify-center pointer-events-none z-0">
         <div className="relative flex items-end justify-center max-w-[1400px] w-full h-full">
           <motion.div
@@ -37,7 +46,12 @@ export default function Hero() {
             transition={{
               opacity: { delay: 0.8, duration: 0.5 },
               scale: { delay: 0.8, type: "spring", bounce: 0.5 },
-              rotate: { delay: 1.6, duration: 1.6, repeat: Infinity, ease: "easeInOut" },
+              rotate: {
+                delay: 1.6,
+                duration: 1.6,
+                repeat: Infinity,
+                ease: "easeInOut",
+              },
             }}
           >
             <Image

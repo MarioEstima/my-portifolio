@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { FaAws } from "react-icons/fa";
 import {
   SiTypescript,
   SiReact,
@@ -8,6 +7,7 @@ import {
   SiNodedotjs,
   SiExpress,
   SiMongodb,
+  SiMysql,
   SiPostgresql,
   SiGit,
   SiGithub,
@@ -17,6 +17,9 @@ import {
   SiFirebase,
   SiStripe,
   SiExpo,
+  SiFlutter,
+  SiKotlin,
+  SiElectron,
 } from "react-icons/si";
 
 export interface SkillItem {
@@ -54,10 +57,14 @@ export const skillsData: SkillItem[] = [
     icons: [
       <SiReact key="react-native" className="text-[#61DAFB]" />,
       <SiExpo key="expo" className="text-white" />,
+      <SiFlutter key="flutter" className="text-[#02569B]" />,
+      <SiKotlin key="kotlin" className="text-[#7F52FF]" />,
     ],
     tags: [
       "React Native",
       "Expo / Expo Router",
+      "Flutter",
+      "Kotlin",
       "NativeWind",
       "React Native Maps",
       "Deep Linking",
@@ -87,8 +94,15 @@ export const skillsData: SkillItem[] = [
     icons: [
       <SiPostgresql key="postgres" className="text-[#4169E1]" />,
       <SiMongodb key="mongo" className="text-[#47A248]" />,
+      <SiMysql key="mysql" className="text-[#4479A1]" />,
     ],
-    tags: ["SQL", "NoSQL", "Modelagem de Dados", "Integração com Aplicação"],
+    tags: ["MySQL", "PostgreSQL", "MongoDB", "SQL", "NoSQL", "Modelagem de Dados", "Integração com Aplicação"],
+  },
+  {
+    title: "Desenvolvimento Desktop",
+    description: "Building cross-platform desktop applications with Electron for Windows, macOS, and Linux.",
+    icons: [<SiElectron key="electron" className="text-[#9FEAF9]" />],
+    tags: ["Electron", "Aplicações multiplataforma", "Windows", "macOS", "Linux"],
   },
   {
     title: "Dev & Ferramentas",
@@ -115,7 +129,6 @@ export const skillsData: SkillItem[] = [
     icons: [
       <SiFirebase key="firebase" className="text-[#FFCA28]" />,
       <SiStripe key="stripe" className="text-[#635BFF]" />,
-      <FaAws key="aws" className="text-[#FF9900]" />,
     ],
     tags: [
       "Firebase",

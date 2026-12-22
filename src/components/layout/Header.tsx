@@ -63,7 +63,7 @@ export default function Header({ variant = "dark" }: HeaderProps) {
   // Follows the GLOBAL theme: dark theme → white text; light theme → black text
   const isDark = theme === "dark";
   const fg = isDark ? "text-white" : "text-black";
-  const fgNav = isScrolled ? fg : isDark ? "text-white" : "text-black";
+  const fgNav = isScrolled ? fg : "text-black";
 
   return (
     <>
@@ -81,7 +81,7 @@ export default function Header({ variant = "dark" }: HeaderProps) {
           <div>
             <Link
               href="/"
-              className={cn("font-medium text-sm", isScrolled ? fg : isDark ? "text-white" : "text-black")}
+              className={cn("font-medium text-sm", fgNav)}
             >
               Mario Estima
             </Link>
@@ -124,8 +124,10 @@ export default function Header({ variant = "dark" }: HeaderProps) {
               aria-label="Toggle language"
               className={cn(
                 "h-9 px-3 rounded-full flex items-center gap-1.5 cursor-pointer transition-colors text-xs font-semibold",
-                isDark
-                  ? "bg-white/10 hover:bg-white/20 text-white"
+                isScrolled
+                  ? isDark
+                    ? "bg-white/10 hover:bg-white/20 text-white"
+                    : "bg-black/5 hover:bg-black/10 text-black"
                   : "bg-black/5 hover:bg-black/10 text-black",
               )}
             >
@@ -138,8 +140,10 @@ export default function Header({ variant = "dark" }: HeaderProps) {
               aria-label="Toggle theme"
               className={cn(
                 "w-9 h-9 rounded-full flex items-center justify-center cursor-pointer transition-colors",
-                isDark
-                  ? "bg-white/10 hover:bg-white/20 text-white"
+                isScrolled
+                  ? isDark
+                    ? "bg-white/10 hover:bg-white/20 text-white"
+                    : "bg-black/5 hover:bg-black/10 text-black"
                   : "bg-black/5 hover:bg-black/10 text-black",
               )}
             >

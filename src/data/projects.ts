@@ -1,4 +1,3 @@
-import { siteConfig } from "./../lib/site";
 import { getFeaturedRepos, type FeaturedRepo } from "./../lib/github";
 
 export interface Project {
@@ -17,36 +16,12 @@ export interface Project {
 /** Static showcase projects with local screenshots. */
 export const showcaseProjects: Project[] = [
   {
-    title: "NomadGo",
-    image: "/projects/nomadgo.png",
+    title: "NomadGOO",
+    image: "/projects/nomadgoo/NomadGOO_banner_divertido.png",
     url: "/projects/nomadgo",
     slug: "nomadgo",
     description:
-      "All-in-one companion app for immigrants settling in Portugal — journey roadmap, housing, jobs, vault and community.",
-  },
-  {
-    title: "Learnlogicify Landing Page",
-    image: "/projects/learnlogicify.png",
-    url: `${siteConfig.githubUrl}`,
-    description: "Modern landing page with animations and responsive design.",
-  },
-  {
-    title: "Winzee Web Chat application",
-    image: "/projects/winzee.png",
-    url: `${siteConfig.githubUrl}`,
-    description: "Real-time chat application with WebSocket communication.",
-  },
-  {
-    title: "ChatGPT clone",
-    image: "/projects/chatgpt.png",
-    url: `${siteConfig.githubUrl}`,
-    description: "AI chat interface clone with streaming responses.",
-  },
-  {
-    title: "Gemini Clone",
-    image: "/projects/gemini.png",
-    url: `${siteConfig.githubUrl}`,
-    description: "Google Gemini-inspired AI assistant UI.",
+      "Aplicação completa para apoiar imigrantes a estabelecerem-se em Portugal, com roteiro de integração, alojamento, emprego, documentos e comunidade.",
   },
 ];
 

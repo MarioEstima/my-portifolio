@@ -23,7 +23,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
     tagline: "The all-in-one companion for immigrants settling in Portugal.",
     description:
       "NomadGo guides newcomers through every step of the relocation process — from finding housing and handling documentation to discovering jobs, connecting with the community, and accessing support services. The platform adapts to two distinct user profiles: Seekers (immigrants navigating the journey) and Publishers (services, landlords, and employers publishing offers).",
-    image: "/projects/nomadgo.png",
+    image: "/projects/nomadgoo/NomadGOO_banner_divertido.png",
     role: ["Mobile Developer", "Full-Stack Developer", "Product Designer"],
     status: "In development",
     period: "2026",

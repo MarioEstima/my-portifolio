@@ -6,14 +6,39 @@ import { useTheme } from "@/src/components/theme/ThemeProvider";
 import { siteConfig } from "@/src/lib/site";
 import type { ProjectDetail } from "@/src/data/project-details";
 import { SiGithub } from "react-icons/si";
-import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { useEffect, useState } from "react";
+
+const nomadgooImages = [
+  "/projects/nomadgoo/NomadGOO_banner_divertido.png",
+  "/projects/nomadgoo/01_inicio.png",
+  "/projects/nomadgoo/02_categorias.png",
+  "/projects/nomadgoo/03_trabalho.png",
+  "/projects/nomadgoo/04_mudanca.png",
+];
 
 export function ProjectDetailContent({ detail }: { detail: ProjectDetail }) {
+  const [imageIndex, setImageIndex] = useState(0);
   const { theme } = useTheme();
   const isDark = theme === "dark";
   const cardBorder = isDark ? "border-white/10" : "border-black/10";
   const cardBg = isDark ? "bg-[#141414]" : "bg-neutral-50";
   const fgSoft = isDark ? "text-neutral-400" : "text-neutral-500";
+  const showNomadgooSlideshow = detail.slug === "nomadgo";
+
+  const goToImage = (direction: number) => {
+    setImageIndex((current) => (current + direction + nomadgooImages.length) % nomadgooImages.length);
+  };
+
+  useEffect(() => {
+    if (detail.slug !== "nomadgo") return;
+
+    const interval = window.setInterval(() => {
+      setImageIndex((current) => (current + 1) % nomadgooImages.length);
+    }, 3500);
+
+    return () => window.clearInterval(interval);
+  }, [detail.slug]);
 
   return (
     <main className="mx-auto w-full max-w-7xl px-5 md:px-6 py-24 md:py-28">
@@ -82,14 +107,64 @@ export function ProjectDetailContent({ detail }: { detail: ProjectDetail }) {
       </header>
 
       {detail.image && (
-        <div className="mt-10 md:mt-14 relative w-full aspect-[807/470] rounded-3xl overflow-hidden bg-neutral-200/40">
-          <Image
-            src={detail.image}
-            alt={`${detail.title} screenshot`}
-            fill
-            className="object-cover"
-            priority
-          />
+        <div className="mt-10 md:mt-14 relative mx-auto w-full max-w-4xl aspect-[807/470] rounded-2xl overflow-hidden bg-neutral-200/40">
+          {showNomadgooSlideshow ? (
+            nomadgooImages.map((image, index) => (
+              <Image
+                key={image}
+                src={image}
+                alt={`${detail.title} screenshot ${index + 1}`}
+                fill
+                priority={index === 0}
+                sizes="(max-width: 768px) 100vw, 80vw"
+                className={`object-cover transition-opacity duration-700 ${
+                  index === imageIndex ? "opacity-100" : "opacity-0"
+                }`}
+              />
+            ))
+          ) : (
+            <Image
+              src={detail.image}
+              alt={`${detail.title} screenshot`}
+              fill
+              className="object-cover"
+              priority
+            />
+          )}
+          {showNomadgooSlideshow && (
+            <>
+              <button
+                type="button"
+                onClick={() => goToImage(-1)}
+                aria-label="Previous image"
+                className="absolute left-3 top-1/2 z-10 -translate-y-1/2 rounded-full bg-black/45 p-2.5 text-white backdrop-blur-sm transition-colors hover:bg-black/65"
+              >
+                <ArrowLeft className="h-5 w-5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => goToImage(1)}
+                aria-label="Next image"
+                className="absolute right-3 top-1/2 z-10 -translate-y-1/2 rounded-full bg-black/45 p-2.5 text-white backdrop-blur-sm transition-colors hover:bg-black/65"
+              >
+                <ArrowRight className="h-5 w-5" />
+              </button>
+              <div className="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-black/40 px-2.5 py-2 backdrop-blur-sm">
+                {nomadgooImages.map((image, index) => (
+                  <button
+                    key={image}
+                    type="button"
+                    onClick={() => setImageIndex(index)}
+                    aria-label={`Show image ${index + 1}`}
+                    aria-current={imageIndex === index ? "true" : undefined}
+                    className={`h-2 rounded-full transition-all ${
+                      imageIndex === index ? "w-6 bg-white" : "w-2 bg-white/55 hover:bg-white/80"
+                    }`}
+                  />
+                ))}
+              </div>
+            </>
+          )}
         </div>
       )}
 

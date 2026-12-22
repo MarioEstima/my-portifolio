@@ -6,13 +6,31 @@ import { ArrowUpRight } from "lucide-react";
 import { showcaseProjects } from "@/src/data/projects";
 import { useLanguage } from "@/src/components/language/LanguageProvider";
 import { useTheme } from "@/src/components/theme/ThemeProvider";
+import { useEffect, useState } from "react";
+
+const nomadgooImages = [
+  "/projects/nomadgoo/NomadGOO_banner_divertido.png",
+  "/projects/nomadgoo/01_inicio.png",
+  "/projects/nomadgoo/02_categorias.png",
+  "/projects/nomadgoo/03_trabalho.png",
+  "/projects/nomadgoo/04_mudanca.png",
+];
 
 export default function WorkPreview() {
+  const [nomadgooImageIndex, setNomadgooImageIndex] = useState(0);
   const { t } = useLanguage();
   const { theme } = useTheme();
   const isDark = theme === "dark";
   const fg = isDark ? "text-white" : "text-black";
   const fgSoft = isDark ? "text-neutral-400" : "text-[#616161]";
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setNomadgooImageIndex((current) => (current + 1) % nomadgooImages.length);
+    }, 3500);
+
+    return () => window.clearInterval(interval);
+  }, []);
 
   return (
     <section id="projects" className="w-full py-16 md:py-24 px-6 md:px-16 lg:px-24">
@@ -47,12 +65,29 @@ export default function WorkPreview() {
               className="flex flex-col gap-4 group cursor-pointer"
             >
               <div className="relative w-full aspect-[807/470] rounded-3xl overflow-hidden bg-neutral-200/40">
-                <Image
-                  src={project.image!}
-                  alt={project.title}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-                />
+                {project.slug === "nomadgo" ? (
+                  nomadgooImages.map((image, imageIndex) => (
+                    <Image
+                      key={image}
+                      src={image}
+                      alt={`${project.title} screenshot ${imageIndex + 1}`}
+                      fill
+                      priority={imageIndex === 0}
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className={`object-cover transition-opacity duration-700 group-hover:scale-105 ${
+                        imageIndex === nomadgooImageIndex ? "opacity-100" : "opacity-0"
+                      }`}
+                    />
+                  ))
+                ) : (
+                  <Image
+                    src={project.image!}
+                    alt={project.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                  />
+                )}
               </div>
 
               <div className="flex items-center gap-3">
