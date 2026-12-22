@@ -69,7 +69,7 @@ export default function Header({ variant = "dark" }: HeaderProps) {
     <>
       <header
         className={cn(
-          "fixed top-0 left-0 w-full px-6 md:px-8 py-6 z-50 transition-all duration-300",
+          `${isOpen ? "absolute md:fixed" : "fixed"} top-0 left-0 w-full px-6 md:px-8 py-6 z-50 transition-all duration-300`,
           isScrolled
             ? isDark
               ? "bg-black/70 backdrop-blur-md shadow-sm"
